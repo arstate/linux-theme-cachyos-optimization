@@ -1,0 +1,12 @@
+[Unit]
+Description=Touchpad Right-Edge Vertical Swipe Volume Control
+After=graphical-session.target pipewire.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /home/arya/.local/bin/touchpad-edge-volume.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target

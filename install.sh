@@ -366,6 +366,21 @@ if [ -f "$REPO_DIR/optimizations/zram-generator.conf" ]; then
     sudo systemctl restart /dev/zram0 2>/dev/null || sudo systemctl restart systemd-zram-setup@zram0.service || true
 fi
 
+if [ -f "$REPO_DIR/optimizations/sysctl.d/99-zram.conf" ]; then
+    sudo cp "$REPO_DIR/optimizations/sysctl.d/99-zram.conf" /etc/sysctl.d/99-zram.conf
+    sudo sysctl --system >/dev/null 2>&1 || true
+fi
+
+# Install Touchpad Edge Gestures (Volume & Brightness) if Synaptics/touchpad present
+if [ -f "$REPO_DIR/scripts/touchpad-edge-volume.py" ] && [ -f "$REPO_DIR/scripts/touchpad-edge-volume.service" ]; then
+    mkdir -p "$TARGET_HOME/.local/bin" "$TARGET_HOME/.config/systemd/user"
+    cp "$REPO_DIR/scripts/touchpad-edge-volume.py" "$TARGET_HOME/.local/bin/touchpad-edge-volume.py"
+    chmod +x "$TARGET_HOME/.local/bin/touchpad-edge-volume.py"
+    cp "$REPO_DIR/scripts/touchpad-edge-volume.service" "$TARGET_HOME/.config/systemd/user/touchpad-edge-volume.service"
+    systemctl --user daemon-reload || true
+    systemctl --user enable --now touchpad-edge-volume.service 2>/dev/null || true
+fi
+
 # Enable ananicy-cpp process priority auto-tuning
 sudo systemctl enable --now ananicy-cpp || true
 

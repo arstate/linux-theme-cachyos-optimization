@@ -103,7 +103,13 @@ Lakukan seluruh instalasi dan replikasi berikut ini secara otomatis dari termina
       - Linux Kernel BORE + LTO (linux-cachyos-bore-lto) responsiveness tuning.
       - ananicy-cpp service aktif dengan cachyos-ananicy-rules (auto nice priority optimizer).
       - ZRAM Generator aktif dengan algoritma zstd, ukuran 2x RAM, swap priority 100.
+      - Kernel ZRAM Sysctl Tuning (`/etc/sysctl.d/99-zram.conf`): `vm.swappiness=100`, `vm.page-cluster=0`, `vm.watermark_boost_factor=0`, `vm.watermark_scale_factor=125`.
       - cachyos-rate-mirrors.timer aktif untuk pembaruan mirror repo berkecepatan tinggi.
+
+   g. **Dolphin Quick Look (Spacebar Preview), Touchpad Edge Gestures & 5GHz Hotspot**:
+      - **KDEGlance (`kdeglance` 2.1.1+)** untuk preview file melayang di Dolphin saat tekan **Space** (jika `qt6-base` sistem < `6.12`, JANGAN install `kdeglance-bin` AUR; build langsung dari source `https://github.com/AlexGraveler/KDEGlance.git` via `packaging/arch/PKGBUILD` dengan `makepkg -si --nocheck` setelah install `qt6-wayland`, `cmake`, `ninja`, `pkgconf`).
+      - **Touchpad Edge Gestures** (`scripts/touchpad-edge-volume.py` + `touchpad-edge-volume.service`): jika perangkat memakai touchpad `Synaptics` (atau sesuaikan `DEVICE_MATCH` dengan nama touchpad target), aktifkan gesture sisi kanan = Volume & pojok kanan atas = Brightness (dengan deadzone, typing lock, & auto-mute saat mouse eksternal terpasang). Untuk PC desktop tanpa touchpad, skip bagian ini.
+      - **5GHz Hotspot Script** (`scripts/hotspot-control.sh`): opsional copy ke `~/hotspot-control.sh` untuk hotspot 5GHz Wi-Fi simultaneous AP+STA (`--ieee80211n --ieee80211ac`, WMM aktif).
 
 4. Setelah seluruh konfigurasi terpasang, lakukan reload KWin dan Plasma Shell:
    qdbus org.kde.KWin /KWin reconfigure
